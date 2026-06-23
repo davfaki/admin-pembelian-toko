@@ -1,0 +1,85 @@
+<%- include('../partials/header') %>
+
+<% if (success) { %><div class="alert alert-success"><%= success %></div><% } %>
+<% if (error) { %><div class="alert alert-error"><%= error %></div><% } %>
+
+<div class="card">
+  <div class="card-head">
+    <div>
+      <p class="card-title">Data Pembelian</p>
+      <p class="card-subtitle">Riwayat pembelian (restock) barang dari supplier ke toko</p>
+    </div>
+    <a href="/pembelian/tambah" class="btn btn-primary">+ Input Pembelian</a>
+  </div>
+
+  <div class="filter-tabs">
+    <a class="filter-tab <%= statusFilter === 'semua' ? 'active' : '' %>" href="/pembelian">Semua</a>
+    <a class="filter-tab <%= statusFilter === 'aktif' ? 'active' : '' %>" href="/pembelian?status=aktif">Aktif</a>
+    <a class="filter-tab <%= statusFilter === 'dibatalkan' ? 'active' : '' %>" href="/pembelian?status=dibatalkan">Dibatalkan</a>
+  </div>
+
+  <% if (pembelianList.length === 0) { %>
+    <div class="empty-state">
+      <div class="icon">＋</div>
+      Belum ada data pembelian untuk filter ini.
+    </div>
+  <% } else { %>
+    <table>
+      <thead>
+        <tr>
+          <th>Tanggal</th>
+          <th>Produk</th>
+          <th>Supplier</th>
+          <th class="num">Jumlah</th>
+          <th class="num">Harga Satuan</th>
+          <th class="num">Total</th>
+          <th>Status</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% pembelianList.forEach(pb => { %>
+          <tr>
+            <td class="muted num"><%= new Date(pb.tanggal_pembelian).toLocaleDateString('id-ID') %></td>
+            <td class="strong"><a href="/pembelian/<%= pb.id %>"><%= pb.nama_produk %></a></td>
+            <td class="muted"><%= pb.supplier || '—' %></td>
+            <td class="num"><%= pb.jumlah %></td>
+            <td class="num">Rp <%= pb.harga_satuan.toLocaleString('id-ID') %></td>
+            <td class="num strong">Rp <%= pb.total_harga.toLocaleString('id-ID') %></td>
+            <td>
+              <% if (pb.status === 'aktif') { %>
+                <span class="stamp stamp-aktif">Aktif</span>
+              <% } else { %>
+                <span class="stamp stamp-dibatalkan">Batal</span>
+              <% } %>
+            </td>
+            <td>
+              <% if (pb.status === 'aktif') { %>
+                <form method="POST" action="/pembelian/<%= pb.id %>/cancel" class="cancel-form" style="display:inline;">
+                  <input type="hidden" name="alasan_batal" class="alasan-input">
+                  <button type="button" class="btn btn-danger btn-sm" onclick="batalkanPembelian(this)">Batalkan</button>
+                </form>
+              <% } else { %>
+                <span class="muted">—</span>
+              <% } %>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</div>
+
+<script>
+  function batalkanPembelian(btn) {
+    const alasan = prompt('Alasan pembatalan pembelian ini (opsional):', '');
+    if (alasan === null) return; // admin menekan Cancel pada prompt
+    const form = btn.closest('form');
+    form.querySelector('.alasan-input').value = alasan;
+    if (confirm('Yakin ingin membatalkan pembelian ini? Stock akan dikurangi kembali.')) {
+      form.submit();
+    }
+  }
+</script>
+
+<%- include('../partials/footer') %>

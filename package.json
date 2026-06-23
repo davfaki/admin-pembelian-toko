@@ -1,0 +1,20 @@
+{
+  "name": "admin-pembelian-toko",
+  "version": "1.0.0",
+  "description": "Sistem admin sederhana: input pembelian, cancel pembelian, dan chatbot AI untuk admin toko",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node db/seed.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.3.0",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2"
+  }
+}

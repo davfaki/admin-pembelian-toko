@@ -1,0 +1,26 @@
+<%- include('../partials/header') %>
+
+<div class="card chat-card">
+  <div class="chat-header">
+    <div>
+      <p class="card-title" style="margin:0;">Asisten Toko</p>
+      <p class="card-subtitle" style="margin:2px 0 0;">Tanya stock, saran restock, atau hal umum lain seputar toko</p>
+    </div>
+    <span class="chat-provider">AI: <%= aiProvider %></span>
+  </div>
+
+  <div class="chat-messages" id="chatMessages">
+    <div class="bubble assistant">
+      Halo Admin! Saya asisten toko. Saya bisa bantu cek kondisi stock, beri saran kapan harus restock, atau jawab pertanyaan umum lainnya. Ada yang bisa dibantu?
+    </div>
+  </div>
+
+  <form class="chat-input-bar" id="chatForm">
+    <textarea id="chatInput" rows="1" placeholder="Tulis pesan... (contoh: produk apa yang stocknya menipis?)" required></textarea>
+    <button type="submit" class="btn btn-primary">Kirim</button>
+  </form>
+</div>
+
+<script src="/js/chatbot.js"></script>
+
+<%- include('../partials/footer') %>

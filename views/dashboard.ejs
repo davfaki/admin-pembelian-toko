@@ -1,0 +1,91 @@
+<%- include('partials/header') %>
+
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="label">Total Produk</div>
+    <div class="value"><%= totalProduk %></div>
+  </div>
+  <div class="stat-card">
+    <div class="label">Total Stock (unit)</div>
+    <div class="value accent"><%= totalStock %></div>
+  </div>
+  <div class="stat-card">
+    <div class="label">Pembelian Aktif</div>
+    <div class="value green"><%= totalPembelianAktif %></div>
+  </div>
+  <div class="stat-card">
+    <div class="label">Pembelian Dibatalkan</div>
+    <div class="value red"><%= totalPembelianBatal %></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <div>
+      <p class="card-title">Total Nilai Pembelian Aktif</p>
+      <p class="card-subtitle">Akumulasi nilai pembelian yang masih berstatus aktif (belum dibatalkan)</p>
+    </div>
+    <a href="/pembelian/tambah" class="btn btn-primary">+ Input Pembelian</a>
+  </div>
+  <p style="font-family: var(--font-mono); font-size: 30px; font-weight: 600; color: var(--brass-dark); margin: 0;">
+    Rp <%= nilaiPembelianAktif.toLocaleString('id-ID') %>
+  </p>
+</div>
+
+<div style="display:grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+  <div class="card">
+    <p class="card-title">Stock Menipis</p>
+    <p class="card-subtitle">Produk dengan stock di bawah atau sama dengan batas minimum</p>
+    <% if (stockMenipis.length === 0) { %>
+      <div class="empty-state">
+        <div class="icon">✓</div>
+        Semua stock produk masih aman.
+      </div>
+    <% } else { %>
+      <table>
+        <thead><tr><th>Produk</th><th class="num">Stock</th><th class="num">Minimum</th></tr></thead>
+        <tbody>
+          <% stockMenipis.forEach(s => { %>
+            <tr>
+              <td><%= s.nama_produk %></td>
+              <td class="num strong" style="color: var(--stamp-red);"><%= s.jumlah_stock %></td>
+              <td class="num muted"><%= s.stock_minimum %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    <% } %>
+  </div>
+
+  <div class="card">
+    <p class="card-title">Pembelian Terbaru</p>
+    <p class="card-subtitle">6 transaksi pembelian paling baru</p>
+    <% if (pembelianTerbaru.length === 0) { %>
+      <div class="empty-state">
+        <div class="icon">＋</div>
+        Belum ada data pembelian.
+      </div>
+    <% } else { %>
+      <table>
+        <thead><tr><th>Produk</th><th class="num">Jumlah</th><th>Status</th></tr></thead>
+        <tbody>
+          <% pembelianTerbaru.forEach(pb => { %>
+            <tr>
+              <td><%= pb.nama_produk %></td>
+              <td class="num"><%= pb.jumlah %></td>
+              <td>
+                <% if (pb.status === 'aktif') { %>
+                  <span class="stamp stamp-aktif">Aktif</span>
+                <% } else { %>
+                  <span class="stamp stamp-dibatalkan">Batal</span>
+                <% } %>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    <% } %>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

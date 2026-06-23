@@ -1,0 +1,39 @@
+<%- include('../partials/header') %>
+
+<div class="card">
+  <div class="card-head">
+    <div>
+      <p class="card-title">Daftar Produk</p>
+      <p class="card-subtitle">10 produk terdaftar di sistem, lengkap dengan stock saat ini</p>
+    </div>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Nama Produk</th>
+        <th>Kategori</th>
+        <th class="num">Harga Satuan</th>
+        <th class="num">Stock</th>
+        <th>Deskripsi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% produkList.forEach(p => { %>
+        <tr>
+          <td class="strong"><%= p.nama_produk %></td>
+          <td class="muted"><%= p.kategori %></td>
+          <td class="num">Rp <%= p.harga.toLocaleString('id-ID') %></td>
+          <td class="num">
+            <%= p.jumlah_stock %>
+            <% if (p.jumlah_stock <= p.stock_minimum) { %>
+              <span class="muted" style="color: var(--stamp-red);">· menipis</span>
+            <% } %>
+          </td>
+          <td class="muted"><%= p.deskripsi %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/footer') %>

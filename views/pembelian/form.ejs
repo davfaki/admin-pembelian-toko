@@ -1,0 +1,78 @@
+<%- include('../partials/header') %>
+
+<% if (error) { %><div class="alert alert-error"><%= error %></div><% } %>
+
+<div class="card" style="max-width: 720px;">
+  <p class="card-title">Input Pembelian Baru</p>
+  <p class="card-subtitle">Mencatat pembelian (restock) barang dari supplier. Stock produk akan bertambah otomatis setelah disimpan.</p>
+
+  <form method="POST" action="/pembelian">
+    <div class="form-grid">
+      <div class="field span-2">
+        <label for="produk_id">Produk</label>
+        <select id="produk_id" name="produk_id" required onchange="updateHargaDanTotal()">
+          <option value="" disabled selected>— Pilih produk —</option>
+          <% produkList.forEach(p => { %>
+            <option value="<%= p.id %>" data-harga="<%= p.harga %>"><%= p.nama_produk %> (Rp <%= p.harga.toLocaleString('id-ID') %>)</option>
+          <% }) %>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="supplier">Supplier</label>
+        <input type="text" id="supplier" name="supplier" placeholder="Nama supplier (opsional)">
+      </div>
+
+      <div class="field">
+        <label for="jumlah">Jumlah Unit</label>
+        <input type="number" id="jumlah" name="jumlah" min="1" step="1" required oninput="updateHargaDanTotal()">
+      </div>
+
+      <div class="field">
+        <label for="harga_satuan">Harga Satuan (Rp)</label>
+        <input type="number" id="harga_satuan" name="harga_satuan" min="1" step="1" required oninput="updateHargaDanTotal()">
+        <span class="hint">Otomatis terisi dari harga produk, bisa diubah sesuai harga beli dari supplier.</span>
+      </div>
+
+      <div class="field span-2">
+        <label for="catatan">Catatan</label>
+        <textarea id="catatan" name="catatan" rows="3" placeholder="Catatan tambahan (opsional)"></textarea>
+      </div>
+
+      <div class="field span-2" style="background: var(--paper-dim); padding: 14px 16px; border-radius: 6px;">
+        <label style="margin-bottom:0;">Total Pembelian</label>
+        <span class="total-preview" id="totalPreview">Rp 0</span>
+      </div>
+    </div>
+
+    <div style="display:flex; gap: 10px; margin-top: 20px;">
+      <button type="submit" class="btn btn-primary">Simpan Pembelian</button>
+      <a href="/pembelian" class="btn btn-ghost" style="color: var(--ink-muted); border-color: var(--rule);">Batal</a>
+    </div>
+  </form>
+</div>
+
+<script>
+  function updateHargaDanTotal() {
+    const select = document.getElementById('produk_id');
+    const hargaInput = document.getElementById('harga_satuan');
+    const jumlahInput = document.getElementById('jumlah');
+    const totalPreview = document.getElementById('totalPreview');
+
+    const selectedOption = select.options[select.selectedIndex];
+    if (selectedOption && selectedOption.dataset.harga && !hargaInput.dataset.touched) {
+      hargaInput.value = selectedOption.dataset.harga;
+    }
+
+    const jumlah = parseFloat(jumlahInput.value) || 0;
+    const harga = parseFloat(hargaInput.value) || 0;
+    const total = jumlah * harga;
+    totalPreview.textContent = 'Rp ' + total.toLocaleString('id-ID');
+  }
+
+  document.getElementById('harga_satuan').addEventListener('input', function () {
+    this.dataset.touched = 'true';
+  });
+</script>
+
+<%- include('../partials/footer') %>

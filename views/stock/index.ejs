@@ -1,0 +1,40 @@
+<%- include('../partials/header') %>
+
+<div class="card">
+  <div class="card-head">
+    <div>
+      <p class="card-title">Stock Produk</p>
+      <p class="card-subtitle">Stock bertambah otomatis saat input pembelian, dan berkurang otomatis saat pembelian dibatalkan</p>
+    </div>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Nama Produk</th>
+        <th>Kategori</th>
+        <th class="num">Stock Saat Ini</th>
+        <th class="num">Batas Minimum</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% stockList.forEach(s => { %>
+        <tr>
+          <td class="strong"><%= s.nama_produk %></td>
+          <td class="muted"><%= s.kategori %></td>
+          <td class="num strong"><%= s.jumlah_stock %></td>
+          <td class="num muted"><%= s.stock_minimum %></td>
+          <td>
+            <% if (s.jumlah_stock <= s.stock_minimum) { %>
+              <span class="stamp stamp-dibatalkan">Menipis</span>
+            <% } else { %>
+              <span class="stamp stamp-aktif">Aman</span>
+            <% } %>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/footer') %>

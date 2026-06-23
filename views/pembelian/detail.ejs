@@ -1,0 +1,37 @@
+<%- include('../partials/header') %>
+
+<div class="card" style="max-width: 640px;">
+  <div class="card-head">
+    <div>
+      <p class="card-title"><%= pembelian.nama_produk %></p>
+      <p class="card-subtitle">Detail transaksi pembelian #<%= pembelian.id %></p>
+    </div>
+    <% if (pembelian.status === 'aktif') { %>
+      <span class="stamp stamp-aktif">Aktif</span>
+    <% } else { %>
+      <span class="stamp stamp-dibatalkan">Dibatalkan</span>
+    <% } %>
+  </div>
+
+  <table>
+    <tbody>
+      <tr><td class="muted" style="width:40%;">Kategori Produk</td><td><%= pembelian.kategori %></td></tr>
+      <tr><td class="muted">Supplier</td><td><%= pembelian.supplier || '—' %></td></tr>
+      <tr><td class="muted">Jumlah</td><td class="num"><%= pembelian.jumlah %> unit</td></tr>
+      <tr><td class="muted">Harga Satuan</td><td class="num">Rp <%= pembelian.harga_satuan.toLocaleString('id-ID') %></td></tr>
+      <tr><td class="muted">Total Harga</td><td class="num strong">Rp <%= pembelian.total_harga.toLocaleString('id-ID') %></td></tr>
+      <tr><td class="muted">Tanggal Pembelian</td><td><%= new Date(pembelian.tanggal_pembelian).toLocaleString('id-ID') %></td></tr>
+      <tr><td class="muted">Catatan</td><td><%= pembelian.catatan || '—' %></td></tr>
+      <% if (pembelian.status === 'dibatalkan') { %>
+        <tr><td class="muted">Tanggal Dibatalkan</td><td><%= new Date(pembelian.tanggal_batal).toLocaleString('id-ID') %></td></tr>
+        <tr><td class="muted">Alasan Dibatalkan</td><td><%= pembelian.alasan_batal || '—' %></td></tr>
+      <% } %>
+    </tbody>
+  </table>
+
+  <div style="margin-top: 20px;">
+    <a href="/pembelian" class="btn btn-secondary">← Kembali ke Daftar Pembelian</a>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
